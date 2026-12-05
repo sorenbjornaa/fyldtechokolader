@@ -1,6 +1,10 @@
 import type { SearchableChocolate } from "@/types/chocolate";
 import { flavourProfiles, flavourScore } from "./flavour-search";
 
+const searchAliases = new Map([
+  ["karl-johan", "svamp svampe"],
+]);
+
 function normalize(text: string): string {
   return text.normalize("NFC").toLocaleLowerCase("da-DK")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -13,6 +17,7 @@ export function indexChocolates(chocolates: SearchableChocolate[]) {
       normalize(chocolate.title),
       normalize(chocolate.description),
       normalize([chocolate.shellType?.name, chocolate.productionYear].join(" ")),
+      searchAliases.get(chocolate.slug) ?? "",
       normalize(chocolate.recipeText),
     ],
   }));
