@@ -55,3 +55,5 @@ export type ChocolateSummary = Pick<
   | "image"
   | "rating"
 >;
+
+export type SearchableChocolate = ChocolateSummary & { recipeText: string };

@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChocolateCard } from "@/components/chocolate-card";
-import type { ChocolateSummary } from "@/types/chocolate";
+import { indexChocolates, searchChocolates } from "@/lib/chocolate-search";
+import type { SearchableChocolate } from "@/types/chocolate";
 
 type ChocolateBrowserProps = {
-  chocolates: ChocolateSummary[];
+  chocolates: SearchableChocolate[];
   fixedYear?: number;
 };
 
@@ -48,27 +49,15 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
     );
   }, [chocolates, year]);
 
-  const filtered = useMemo(() => {
-    const normalizedQuery = searchTerm.toLocaleLowerCase("da-DK");
-
-    return chocolates.filter((chocolate) => {
-      const searchable = [
-        chocolate.title,
-        chocolate.description,
-        chocolate.shellType?.name,
-        chocolate.productionYear,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLocaleLowerCase("da-DK");
-
-      return (
-        (!normalizedQuery || searchable.includes(normalizedQuery)) &&
-        (year === "alle" || String(chocolate.productionYear) === year) &&
-        (shell === "alle" || chocolate.shellType?.slug === shell)
-      );
-    });
-  }, [chocolates, searchTerm, shell, year]);
+  const searchIndex = useMemo(() => indexChocolates(chocolates), [chocolates]);
+  const availableChocolates = useMemo(() => searchIndex.filter(({ chocolate }) =>
+    (year === "alle" || String(chocolate.productionYear) === year) &&
+    (shell === "alle" || chocolate.shellType?.slug === shell),
+  ), [searchIndex, shell, year]);
+  const { results: filtered, correctedQuery } = useMemo(
+    () => searchChocolates(availableChocolates, searchTerm),
+    [availableChocolates, searchTerm],
+  );
 
   const activeFilters: {
     id: FilterId;
@@ -206,7 +195,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
             id="chocolate-search"
             name="q"
             type="search"
-            placeholder="Søg efter smag eller navn"
+            placeholder="Søg efter smag, navn eller ingrediens"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
@@ -269,6 +258,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
 
       <div className="catalogue__status page-shell" aria-live="polite">
         {filtered.length} {filtered.length === 1 ? "chokolade" : "chokolader"}
+        {correctedQuery && <> · Viser resultater for “{correctedQuery}”</>}
       </div>
 
       {filtered.length > 0 ? (

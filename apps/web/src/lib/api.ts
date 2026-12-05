@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { Chocolate, ChocolateSummary, PageSeo } from "@/types/chocolate";
+import { decodeHTML } from "entities";
+import type { Chocolate, PageSeo, SearchableChocolate } from "@/types/chocolate";
 
 const defaultApiUrl =
   "https://cms.fyldtechokolader.dk/wp-json/fyldtechokolader/v1";
@@ -75,9 +76,11 @@ export async function getYearPages(): Promise<YearPage[]> {
   return fetchApi<YearPage[]>("/aargange", []);
 }
 
-export function chocolateSummaries(chocolates: Chocolate[]): ChocolateSummary[] {
-  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating }) => ({
+export function chocolateSummaries(chocolates: Chocolate[]): SearchableChocolate[] {
+  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating, recipeHtml }) => ({
     id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating,
+    recipeText: decodeHTML(recipeHtml.replace(/<!--[\s\S]*?-->|<[^>]*>/g, " "))
+      .replace(/\s+/g, " ").trim(),
   }));
 }
 
