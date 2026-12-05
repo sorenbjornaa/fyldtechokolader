@@ -1,4 +1,5 @@
 import type { SearchableChocolate } from "@/types/chocolate";
+import { flavourProfiles, flavourScore } from "./flavour-search";
 
 function normalize(text: string): string {
   return text.normalize("NFC").toLocaleLowerCase("da-DK")
@@ -34,8 +35,18 @@ function isOneEditAway(query: string, word: string): boolean {
 
 export function searchChocolates(index: ReturnType<typeof indexChocolates>, query: string) {
   const normalized = normalize(query);
-  if (!normalized) return { results: index.map(({ chocolate }) => chocolate), correctedQuery: null };
+  if (!normalized) return { results: index.map(({ chocolate }) => chocolate), correctedQuery: null, isFlavourSearch: false };
   const terms = normalized.split(" ");
+
+  const profiles = flavourProfiles(terms);
+  if (profiles.length) {
+    const results = index
+      .map(({ chocolate, fields }) => ({ chocolate, score: flavourScore(fields[1], profiles) }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(({ chocolate }) => chocolate);
+    if (results.length) return { results, correctedQuery: null, isFlavourSearch: true };
+  }
 
   function match(words: string[]) {
     return index.flatMap(({ chocolate, fields }) => {
@@ -46,7 +57,7 @@ export function searchChocolates(index: ReturnType<typeof indexChocolates>, quer
   }
 
   const results = match(terms);
-  if (results.length) return { results, correctedQuery: null };
+  if (results.length) return { results, correctedQuery: null, isFlavourSearch: false };
 
   const fields = index.flatMap((entry) => entry.fields);
   const vocabulary = [...new Set(fields.flatMap((field) => field.split(" ")))];
@@ -57,12 +68,13 @@ export function searchChocolates(index: ReturnType<typeof indexChocolates>, quer
     return candidates.length === 1 ? candidates[0] : term;
   });
   if (corrected.every((term, position) => term === terms[position])) {
-    return { results, correctedQuery: null };
+    return { results, correctedQuery: null, isFlavourSearch: false };
   }
 
   const correctedResults = match(corrected);
   return {
     results: correctedResults,
     correctedQuery: correctedResults.length ? corrected.join(" ") : null,
+    isFlavourSearch: false,
   };
 }

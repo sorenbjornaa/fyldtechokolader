@@ -54,7 +54,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
     (year === "alle" || String(chocolate.productionYear) === year) &&
     (shell === "alle" || chocolate.shellType?.slug === shell),
   ), [searchIndex, shell, year]);
-  const { results: filtered, correctedQuery } = useMemo(
+  const { results: filtered, correctedQuery, isFlavourSearch } = useMemo(
     () => searchChocolates(availableChocolates, searchTerm),
     [availableChocolates, searchTerm],
   );
@@ -179,7 +179,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
             <p className="eyebrow">Samlingen</p>
             <h2 id="catalogue-title">Find en chokolade</h2>
           </div>
-          <p className="catalogue__intro">Søg efter en smag, eller vælg årgang og chokoladetype.</p>
+          <p className="catalogue__intro">Prøv fx “friskt og syrligt”, eller vælg årgang og chokoladetype.</p>
         </div>
       )}
 
@@ -257,7 +257,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
       </div>
 
       <div className="catalogue__status page-shell" aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? "chokolade" : "chokolader"}
+        {filtered.length} {isFlavourSearch ? "smagsforslag" : filtered.length === 1 ? "chokolade" : "chokolader"}
         {correctedQuery && <> · Viser resultater for “{correctedQuery}”</>}
       </div>
 
