@@ -10,6 +10,7 @@ namespace Fyldtechokolader\Core;
 use Fyldtechokolader\Core\Admin\RatingsPage;
 use Fyldtechokolader\Core\Admin\ContentMigrationPage;
 use Fyldtechokolader\Core\Admin\SearchKeywordPrompt;
+use Fyldtechokolader\Core\Admin\EditorialFields;
 use Fyldtechokolader\Core\Cli\RatingsCommand;
 use Fyldtechokolader\Core\Content\ChocolateRepository;
 use Fyldtechokolader\Core\Content\ContentRegistrar;
@@ -38,9 +39,6 @@ final class Plugin {
 		$content_migrator  = new ContentMigrator( $wpdb );
 
 		add_action( 'init', array( $content_registrar, 'register' ), 20 );
-		add_action( 'acf/init', array( $content_registrar, 'register_acf_fields' ) );
-		add_action( 'acf/init', array( $content_registrar, 'register_front_page_fields' ) );
-		add_action( 'acf/init', array( $content_registrar, 'register_year_page_fields' ) );
 		add_action( 'rest_api_init', array( new FrontPageController(), 'register_routes' ) );
 		add_action( 'rest_api_init', array( new YearPageController(), 'register_routes' ) );
 		add_action(
@@ -59,9 +57,11 @@ final class Plugin {
 		);
 
 		if ( is_admin() ) {
-			$keyword_prompt = new SearchKeywordPrompt( $chocolates );
-			add_action( 'acf/render_field/key=' . ContentRegistrar::SEARCH_KEYWORDS_FIELD, array( $keyword_prompt, 'render' ) );
-			add_action( 'admin_enqueue_scripts', array( $keyword_prompt, 'enqueue' ) );
+			$editor_fields = new EditorialFields( new SearchKeywordPrompt( $chocolates ) );
+			add_action( 'add_meta_boxes_' . ContentRegistrar::POST_TYPE, array( $editor_fields, 'register' ) );
+			add_action( 'add_meta_boxes_page', array( $editor_fields, 'register' ) );
+			add_action( 'save_post', array( $editor_fields, 'save' ), 10, 2 );
+			add_action( 'admin_enqueue_scripts', array( $editor_fields, 'enqueue' ) );
 			$ratings_page = new RatingsPage( $rating_repository, $legacy_importer );
 			$content_page = new ContentMigrationPage( $content_migrator );
 			add_action( 'admin_menu', array( $ratings_page, 'register' ) );

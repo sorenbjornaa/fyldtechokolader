@@ -17,24 +17,8 @@ defined( 'ABSPATH' ) || exit;
 final class SearchKeywordPrompt {
 	public function __construct( private ChocolateRepository $chocolates ) {}
 
-	public function enqueue( string $hook ): void {
-		$screen = get_current_screen();
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ContentRegistrar::POST_TYPE !== $screen?->post_type ) {
-			return;
-		}
-
-		wp_enqueue_script(
-			'fyldtechokolader-keyword-prompt',
-			plugins_url( 'assets/search-keyword-prompt.js', FYLDTECHOKOLADER_CORE_FILE ),
-			array(),
-			FYLDTECHOKOLADER_CORE_VERSION,
-			true
-		);
-	}
-
-	public function render(): void {
-		$post = get_post();
-		if ( ! $post instanceof WP_Post || ContentRegistrar::POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
+	public function render( WP_Post $post ): void {
+		if ( ContentRegistrar::POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return;
 		}
 

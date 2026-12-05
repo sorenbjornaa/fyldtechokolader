@@ -15,7 +15,7 @@ Pluginet indeholder:
 - Offentlige læse-endpoints og et HMAC-beskyttet skrive-endpoint.
 - Ratingoversigt og kontrolleret legacy-import under **Værktøjer → Chokoladeratings**.
 - Dry-run og kontrolleret indholdsmigrering under **Værktøjer → Chokoladeindhold**.
-- ACF-gruppen **Chokolade – data** med smagsbeskrivelse, produktionsår, produktionsdato og badge.
+- WordPress-panelet **Chokolade – data** med smagsbeskrivelse, produktionsår, produktionsdato og badge.
 - WP-CLI-import af historiske Elementor-ratings med obligatorisk dry-run som standard.
 
 Pluginet sletter ikke data ved deaktivering eller afinstallation.
@@ -26,9 +26,13 @@ I **Chokolade – data → Søgeord** indsætter redaktøren godkendte søgeord,
 
 Pluginet leverer ordene som `searchKeywords` i katalogets REST API. Next.js prioriterer dem efter navn, smagsbeskrivelse og metadata og før match i opskriften. WordPress sender aldrig selv prompten til en AI-tjeneste.
 
+## Redigering uden ACF
+
+Fra version `0.1.9` leverer pluginet redigeringspanelerne **Chokolade – data**, **Forside – indhold** og **Årgangsside** med WordPress' egne felter. De bruger de eksisterende metanøgler, datoformatet `YYYYMMDD` og billed-ID'er fra mediebiblioteket. Opdateringen flytter eller fjerner ingen data. Den ændrer heller ikke, hvilke andre plugins der er aktive.
+
 ## Forside
 
-Fra version `0.1.5` ligger ACF-gruppen **Forside – indhold** på siden valgt under **Indstillinger → Læsning**. Her kan redaktøren styre heroens overlinje, H1, beskrivelse, knaptekst og samlingsbillede samt introduktionens tekst. Samlingsbilledet vælges i mediebiblioteket, hvor alt-teksten også redigeres. Både billedet og knappen linker til `#chokolader`.
+Panelet **Forside – indhold** ligger på siden valgt under **Indstillinger → Læsning**. Her kan redaktøren styre heroens overlinje, H1, beskrivelse, knaptekst og samlingsbillede samt introduktionens tekst. Samlingsbilledet vælges i mediebiblioteket, hvor alt-teksten også redigeres. Både billedet og knappen linker til `#chokolader`.
 
 Frontendens standardindhold vises, hvis et felt står tomt. Gem ændringer med **Opdater**. Next.js bruger minutcache til forsideindholdet, så ændringer kan vises med en kort forsinkelse.
 
