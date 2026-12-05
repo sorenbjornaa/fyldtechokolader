@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { CookieSettings } from "@/components/cookie-settings";
 
-export function SiteFooter({ cookieSettings, measurementId }: { cookieSettings?: boolean; measurementId?: string }) {
+export function SiteFooter({ measurementId }: { measurementId?: string }) {
   return (
     <footer className="site-footer page-shell">
       <div className="brand brand--footer">Fyldte chokolader</div>
       <p>Et privat chokoladeprojekt af Christian Munch og Søren Bjørnaa</p>
       <div className="site-footer__links">
         <Link href="/privatlivspolitik">Privatlivspolitik</Link>
-        {cookieSettings ? <CookieSettings measurementId={measurementId} /> : null}
+        {measurementId && <CookieSettings measurementId={measurementId} />}
       </div>
     </footer>
   );

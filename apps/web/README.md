@@ -15,9 +15,11 @@ npm run dev
 
 Miljøvariablen `WORDPRESS_API_URL` er server-side og må ikke have `NEXT_PUBLIC_`-prefix.
 
-## Cookiebot og Google Analytics
+## CookieConsent og Google Analytics
 
-Sæt `COOKIEBOT_DOMAIN_GROUP_ID` til den eksisterende domænegruppes CBID og `GA_MEASUREMENT_ID` til `G-C563M1LSHN` i Vercels **Production**-miljø, når privatlivssiden og gruppens domæner er gennemgået. Preview indlæser hverken Cookiebot eller GA4. Lokalt kan variablerne angives ved opstart til test med simulerede kald. Google-tagget indlæses ved Cookiebots samtykke til statistik.
+Behold `GA_MEASUREMENT_ID` i Vercels **Production**-miljø. CookieConsent v3 leveres med frontenden og gemmer besøgendes valg i `ft_cookie_consent`. Besøgende vælger på ny ved skiftet fra Cookiebot. Google-tagget indlæses først efter et aktivt ja til statistik. Valget kan ændres under Cookieindstillinger i footeren.
+
+Vercel Preview og Development har statistik slået fra. Ved lokal test kan `GA_MEASUREMENT_ID` sættes til et fiktivt målings-id, og Google-kald kan simuleres i browseren.
 
 Efter udrulning kontrolleres afvisning, accept og tilbagekaldelse i en ny browsersession. Kontrollér derefter en testsidevisning i GA4 Realtime på det ønskede webdatastrøm-id, også ved navigation mellem forsiden og en chokolade.
 
