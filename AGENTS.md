@@ -11,6 +11,7 @@ Læs `docs/PROJECT_CONTEXT.md` før arbejde i repositoryet.
 - Andre ændringer direkte på produktions- eller CMS-sitet kræver fortsat frisk backup, herunder pluginopdateringer, migreringer og sletning.
 - WordPress-forretningslogik hører til i `fyldtechokolader-core`, ikke i tema eller Elementor.
 - Next.js må bruge det projektspecifikke REST API og må ikke bindes direkte til legacy-ACF-navne.
+- Ved oprettelse af chokolader med Codex: Foreslå søgeord ud fra navn og smagsbeskrivelse. Gem først ordene i WordPress efter Sørens godkendelse, og brug dem ikke til at udlede ingredienser eller allergener.
 - Hemmeligheder, adgangskoder, tokens, persondata og miljøfiler må ikke committes.
 - Brug små, målrettede commits og verificér PHP, TypeScript, tests og API-kontrakter før deployment.
 

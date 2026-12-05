@@ -17,7 +17,7 @@ export function indexChocolates(chocolates: SearchableChocolate[]) {
       normalize(chocolate.title),
       normalize(chocolate.description),
       normalize([chocolate.shellType?.name, chocolate.productionYear].join(" ")),
-      searchAliases.get(chocolate.slug) ?? "",
+      normalize(chocolate.searchKeywords?.join(" ") ?? searchAliases.get(chocolate.slug) ?? ""),
       normalize(chocolate.recipeText),
     ],
   }));

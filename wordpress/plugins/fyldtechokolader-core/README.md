@@ -20,6 +20,12 @@ Pluginet indeholder:
 
 Pluginet sletter ikke data ved deaktivering eller afinstallation.
 
+## Søgeord på chokolader
+
+I **Chokolade – data → Søgeord** indsætter redaktøren godkendte søgeord, ét pr. linje eller adskilt med komma. Feltet er valgfrit. Fra en gemt kladde kan **Kopiér prompt** bruges til at få forslag i Codex eller en anden AI. Prompten bruger navnet og smagsbeskrivelsen fra den indlæste, gemte version af posten.
+
+Pluginet leverer ordene som `searchKeywords` i katalogets REST API. Next.js prioriterer dem efter navn, smagsbeskrivelse og metadata og før match i opskriften. WordPress sender aldrig selv prompten til en AI-tjeneste.
+
 ## Forside
 
 Fra version `0.1.5` ligger ACF-gruppen **Forside – indhold** på siden valgt under **Indstillinger → Læsning**. Her kan redaktøren styre heroens overlinje, H1, beskrivelse, knaptekst og samlingsbillede samt introduktionens tekst. Samlingsbilledet vælges i mediebiblioteket, hvor alt-teksten også redigeres. Både billedet og knappen linker til `#chokolader`.

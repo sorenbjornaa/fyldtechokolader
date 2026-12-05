@@ -31,6 +31,7 @@ export type Chocolate = {
   slug: string;
   title: string;
   description: string;
+  searchKeywords?: string[] | null;
   productionYear: number | null;
   productionDate: string | null;
   shellType: ShellType | null;
@@ -56,4 +57,7 @@ export type ChocolateSummary = Pick<
   | "rating"
 >;
 
-export type SearchableChocolate = ChocolateSummary & { recipeText: string };
+export type SearchableChocolate = ChocolateSummary & {
+  recipeText: string;
+  searchKeywords?: string[] | null;
+};

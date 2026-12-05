@@ -105,20 +105,20 @@ final class ChocolateRepository {
 	 * @return array<string, mixed>
 	 */
 	public function map( WP_Post $post ): array {
-		$image_id    = get_post_thumbnail_id( $post );
-		$image       = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
-		$description = $this->first_meta( $post->ID, array( 'smagsbeskrivelse', 'indhold' ) );
-		$badge       = $this->first_meta( $post->ID, array( 'badge', 'splash' ) );
-		$year        = $this->production_year( $post->ID );
-		$date        = $this->production_date( $post->ID );
-		$shell_type  = $this->shell_type( $post->ID );
-		$rating      = $this->ratings->aggregate( $post->ID );
+		$image_id   = get_post_thumbnail_id( $post );
+		$image      = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
+		$badge      = $this->first_meta( $post->ID, array( 'badge', 'splash' ) );
+		$year       = $this->production_year( $post->ID );
+		$date       = $this->production_date( $post->ID );
+		$shell_type = $this->shell_type( $post->ID );
+		$rating     = $this->ratings->aggregate( $post->ID );
 
 		return array(
 			'id'             => $post->ID,
 			'slug'           => $post->post_name,
 			'title'          => TextNormalizer::plain( get_the_title( $post ) ),
-			'description'    => TextNormalizer::plain( $description ),
+			'description'    => $this->description( $post ),
+			'searchKeywords' => $this->search_keywords( $post->ID ),
 			'productionYear' => $year,
 			'productionDate' => $date,
 			'shellType'      => $shell_type,
@@ -138,6 +138,25 @@ final class ChocolateRepository {
 			'seo'            => $this->seo( $post, $image ? $image[0] : null ),
 			'modifiedAt'     => get_post_modified_time( DATE_ATOM, true, $post ),
 		);
+	}
+
+	public function description( WP_Post $post ): string {
+		return TextNormalizer::plain( $this->first_meta( $post->ID, array( 'smagsbeskrivelse', 'indhold' ) ) );
+	}
+
+	/**
+	 * @return list<string>|null Null identifies posts without saved keywords.
+	 */
+	private function search_keywords( int $post_id ): ?array {
+		if ( ! metadata_exists( 'post', $post_id, ContentRegistrar::SEARCH_KEYWORDS_META ) ) {
+			return null;
+		}
+
+		$value = $this->first_meta( $post_id, array( ContentRegistrar::SEARCH_KEYWORDS_META ) );
+		$terms = preg_split( '/[,;\r\n]+/', TextNormalizer::plain( $value ), -1, PREG_SPLIT_NO_EMPTY );
+		$terms = array_map( 'trim', is_array( $terms ) ? $terms : array() );
+
+		return array_values( array_unique( array_filter( $terms, 'strlen' ) ) );
 	}
 
 	/**

@@ -9,6 +9,7 @@ namespace Fyldtechokolader\Core;
 
 use Fyldtechokolader\Core\Admin\RatingsPage;
 use Fyldtechokolader\Core\Admin\ContentMigrationPage;
+use Fyldtechokolader\Core\Admin\SearchKeywordPrompt;
 use Fyldtechokolader\Core\Cli\RatingsCommand;
 use Fyldtechokolader\Core\Content\ChocolateRepository;
 use Fyldtechokolader\Core\Content\ContentRegistrar;
@@ -58,6 +59,9 @@ final class Plugin {
 		);
 
 		if ( is_admin() ) {
+			$keyword_prompt = new SearchKeywordPrompt( $chocolates );
+			add_action( 'acf/render_field/key=' . ContentRegistrar::SEARCH_KEYWORDS_FIELD, array( $keyword_prompt, 'render' ) );
+			add_action( 'admin_enqueue_scripts', array( $keyword_prompt, 'enqueue' ) );
 			$ratings_page = new RatingsPage( $rating_repository, $legacy_importer );
 			$content_page = new ContentMigrationPage( $content_migrator );
 			add_action( 'admin_menu', array( $ratings_page, 'register' ) );

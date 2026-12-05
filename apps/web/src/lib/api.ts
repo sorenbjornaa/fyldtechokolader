@@ -77,8 +77,9 @@ export async function getYearPages(): Promise<YearPage[]> {
 }
 
 export function chocolateSummaries(chocolates: Chocolate[]): SearchableChocolate[] {
-  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating, recipeHtml }) => ({
+  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating, recipeHtml, searchKeywords }) => ({
     id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating,
+    searchKeywords,
     recipeText: decodeHTML(recipeHtml.replace(/<!--[\s\S]*?-->|<[^>]*>/g, " "))
       .replace(/\s+/g, " ").trim(),
   }));

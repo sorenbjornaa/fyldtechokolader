@@ -10,13 +10,25 @@ namespace Fyldtechokolader\Core\Content;
 defined( 'ABSPATH' ) || exit;
 
 final class ContentRegistrar {
-	public const POST_TYPE         = 'chokolade';
-	public const SHELL_TAXONOMY    = 'chokolade_skaltype';
-	public const LANDING_YEAR_META = 'ft_landing_year';
+	public const POST_TYPE             = 'chokolade';
+	public const SHELL_TAXONOMY        = 'chokolade_skaltype';
+	public const LANDING_YEAR_META     = 'ft_landing_year';
+	public const SEARCH_KEYWORDS_META  = 'ft_search_keywords';
+	public const SEARCH_KEYWORDS_FIELD = 'field_fyldtechokolader_search_keywords';
 
 	public function register(): void {
 		$this->register_post_type();
 		$this->register_shell_taxonomy();
+		register_post_meta(
+			self::POST_TYPE,
+			self::SEARCH_KEYWORDS_META,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'sanitize_callback' => 'sanitize_textarea_field',
+				'show_in_rest'      => true,
+			)
+		);
 	}
 
 	public function register_acf_fields(): void {
@@ -36,6 +48,15 @@ final class ContentRegistrar {
 						'type'      => 'textarea',
 						'maxlength' => 240,
 						'rows'      => 3,
+					),
+					array(
+						'key'          => self::SEARCH_KEYWORDS_FIELD,
+						'label'        => __( 'Søgeord', 'fyldtechokolader-core' ),
+						'name'         => self::SEARCH_KEYWORDS_META,
+						'type'         => 'textarea',
+						'instructions' => __( 'Skriv godkendte søgeord på hver sin linje, eller adskil dem med komma. Feltet bruges af søgningen.', 'fyldtechokolader-core' ),
+						'maxlength'    => 600,
+						'rows'         => 4,
 					),
 					array(
 						'key'      => 'field_fyldtechokolader_produktionsaar',
