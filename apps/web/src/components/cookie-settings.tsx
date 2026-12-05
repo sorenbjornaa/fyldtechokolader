@@ -98,7 +98,7 @@ export function CookieSettings({ measurementId }: { measurementId: string }) {
                 },
                 {
                   title: "Statistik",
-                  description: 'Google Analytics måler besøg og brug af siden. Google modtager statistikdata, når du har givet samtykke. Cookies (_ga og _ga_*) kan gemmes i op til 400 dage. <a href="https://policies.google.com/technologies/partner-sites?hl=da">Læs om Googles brug af data</a>.',
+                  description: 'Google Analytics måler besøg og brug af siden. Google modtager statistikdata, når du har givet samtykke. Cookies (_ga og _ga_*) har som standard en levetid på op til to år, som din browser kan forkorte. <a href="https://policies.google.com/technologies/partner-sites?hl=da">Læs om Googles brug af data</a>.',
                   linkedCategory: "statistics",
                 },
               ],

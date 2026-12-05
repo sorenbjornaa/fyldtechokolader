@@ -1100,6 +1100,35 @@ h3 {
   cursor: pointer;
 }
 
+#cc-main {
+  --cc-font-family: var(--ft-font-family-body);
+  --cc-btn-border-radius: var(--ft-radius-md);
+  --cc-btn-primary-bg: var(--ft-color-action-primary);
+  --cc-btn-primary-color: var(--ft-color-text-inverse);
+  --cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+  --cc-btn-primary-hover-bg: var(--ft-color-action-primary-hover);
+  --cc-btn-primary-hover-color: var(--cc-btn-primary-color);
+  --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+  --cc-btn-secondary-bg: transparent;
+  --cc-btn-secondary-color: var(--ft-color-text-inverse);
+  --cc-btn-secondary-border-color: var(--cc-btn-secondary-color);
+  --cc-btn-secondary-hover-bg: color-mix(in srgb, var(--cc-bg) 85%, var(--ft-color-action-primary));
+  --cc-btn-secondary-hover-color: var(--cc-btn-secondary-color);
+  --cc-btn-secondary-hover-border-color: var(--cc-btn-secondary-border-color);
+}
+
+#cc-main :is(.cm__btn, .pm__btn) {
+  min-height: 50px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+#cc-main :is(button, a, input):focus-visible {
+  outline: 3px solid var(--ft-color-text-inverse);
+  outline-offset: 3px;
+}
+
 .privacy-page {
   padding-block: var(--ft-section-space);
 }
