@@ -4,10 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChocolateCard } from "@/components/chocolate-card";
+import { ChocolateScrollTop } from "@/components/chocolate-navigation";
 import { RatingForm } from "@/components/rating-form";
 import { SiteHeader } from "@/components/site-header";
 import { getChocolate, getChocolates } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { getShellTypes } from "@/lib/shell-types";
 
 type ChocolatePageProps = {
   params: Promise<{ slug: string }>;
@@ -82,11 +84,13 @@ async function ChocolatePageContent({ params }: ChocolatePageProps) {
     notFound();
   }
 
+  const shells = getShellTypes(chocolate);
+  const shellLabel = shells.map(({ name }) => name).join(" / ");
   const related = chocolates
     .filter(
       (item) =>
         item.id !== chocolate.id &&
-        item.shellType?.slug === chocolate.shellType?.slug,
+        getShellTypes(item).some(({ slug: type }) => shells.some(({ slug }) => slug === type)),
     )
     .slice(0, 3);
   const hasRecipe = chocolate.recipeHtml
@@ -99,7 +103,7 @@ async function ChocolatePageContent({ params }: ChocolatePageProps) {
     name: chocolate.title,
     description: chocolate.description,
     image: chocolate.image?.src,
-    category: chocolate.shellType?.name,
+    category: shellLabel || undefined,
     aggregateRating:
       chocolate.rating.average !== null && chocolate.rating.count > 0
         ? {
@@ -115,6 +119,7 @@ async function ChocolatePageContent({ params }: ChocolatePageProps) {
   return (
     <>
       <SiteHeader />
+      <ChocolateScrollTop slug={slug} />
       <main>
         <article className="detail">
           <div className="detail__media-shell">
@@ -139,7 +144,7 @@ async function ChocolatePageContent({ params }: ChocolatePageProps) {
               <span aria-hidden="true">←</span> Alle chokolader
             </Link>
             <p className="eyebrow">
-              {[chocolate.shellType?.name, chocolate.productionYear]
+              {[shellLabel, chocolate.productionYear]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -157,7 +162,7 @@ async function ChocolatePageContent({ params }: ChocolatePageProps) {
             <dl className="detail__facts">
               <div>
                 <dt>Chokolade</dt>
-                <dd>{chocolate.shellType?.name ?? "Ikke angivet"}</dd>
+                <dd>{shellLabel || "Ikke angivet"}</dd>
               </div>
               <div>
                 <dt>Årgang</dt>

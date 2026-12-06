@@ -1,5 +1,6 @@
 import type { SearchableChocolate } from "@/types/chocolate";
 import { flavourProfiles, flavourScore } from "./flavour-search";
+import { getShellTypes } from "./shell-types";
 
 const searchAliases = new Map([
   ["karl-johan", "svamp svampe"],
@@ -16,7 +17,7 @@ export function indexChocolates(chocolates: SearchableChocolate[]) {
     fields: [
       normalize(chocolate.title),
       normalize(chocolate.description),
-      normalize([chocolate.shellType?.name, chocolate.productionYear].join(" ")),
+      normalize([...getShellTypes(chocolate).map(({ name }) => name), chocolate.productionYear].join(" ")),
       normalize(chocolate.searchKeywords?.join(" ") ?? searchAliases.get(chocolate.slug) ?? ""),
       normalize(chocolate.recipeText),
     ],

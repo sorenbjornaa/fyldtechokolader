@@ -18,14 +18,23 @@ final class ContentRegistrar {
 	public function register(): void {
 		$this->register_post_type();
 		$this->register_shell_taxonomy();
+		$legacy = get_taxonomy( 'chokolade_typer' );
+		if ( $legacy ) {
+			// Keep historical terms and relations available without presenting a second editor.
+			$legacy->show_ui            = false;
+			$legacy->show_in_menu       = false;
+			$legacy->show_admin_column  = false;
+			$legacy->show_in_quick_edit = false;
+		}
 		register_post_meta(
 			self::POST_TYPE,
 			self::SEARCH_KEYWORDS_META,
 			array(
-				'type'              => 'string',
-				'single'            => true,
-				'sanitize_callback' => 'sanitize_textarea_field',
-				'show_in_rest'      => true,
+				'type'               => 'string',
+				'single'             => true,
+				'sanitize_callback'  => 'sanitize_textarea_field',
+				'show_in_rest'       => true,
+				'show_in_quick_edit' => false,
 			)
 		);
 	}
@@ -71,6 +80,7 @@ final class ContentRegistrar {
 				'hierarchical'      => false,
 				'show_admin_column' => true,
 				'show_in_rest'      => true,
+				'meta_box_cb'       => false,
 				'rewrite'           => array( 'slug' => 'skaltype' ),
 			)
 		);

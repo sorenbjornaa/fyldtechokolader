@@ -35,6 +35,7 @@ export type Chocolate = {
   productionYear: number | null;
   productionDate: string | null;
   shellType: ShellType | null;
+  shellTypes?: ShellType[];
   badge: string | null;
   recipeHtml: string;
   image: ChocolateImage | null;
@@ -52,6 +53,7 @@ export type ChocolateSummary = Pick<
   | "productionYear"
   | "productionDate"
   | "shellType"
+  | "shellTypes"
   | "badge"
   | "image"
   | "rating"

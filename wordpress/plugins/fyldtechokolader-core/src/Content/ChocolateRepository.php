@@ -105,13 +105,13 @@ final class ChocolateRepository {
 	 * @return array<string, mixed>
 	 */
 	public function map( WP_Post $post ): array {
-		$image_id   = get_post_thumbnail_id( $post );
-		$image      = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
-		$badge      = $this->first_meta( $post->ID, array( 'badge', 'splash' ) );
-		$year       = $this->production_year( $post->ID );
-		$date       = $this->production_date( $post->ID );
-		$shell_type = $this->shell_type( $post->ID );
-		$rating     = $this->ratings->aggregate( $post->ID );
+		$image_id    = get_post_thumbnail_id( $post );
+		$image       = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
+		$badge       = $this->first_meta( $post->ID, array( 'badge', 'splash' ) );
+		$year        = $this->production_year( $post->ID );
+		$date        = $this->production_date( $post->ID );
+		$shell_types = $this->chocolate_shell_types( $post->ID );
+		$rating      = $this->ratings->aggregate( $post->ID );
 
 		return array(
 			'id'             => $post->ID,
@@ -121,7 +121,8 @@ final class ChocolateRepository {
 			'searchKeywords' => $this->search_keywords( $post->ID ),
 			'productionYear' => $year,
 			'productionDate' => $date,
-			'shellType'      => $shell_type,
+			'shellType'      => $shell_types[0] ?? null,
+			'shellTypes'     => $shell_types,
 			'badge'          => '' !== $badge ? $badge : null,
 			'recipeHtml'     => wp_kses_post( do_blocks( $post->post_content ) ),
 			'image'          => $image ? array(
@@ -252,26 +253,31 @@ final class ChocolateRepository {
 	}
 
 	/**
-	 * @return array{slug: string, name: string}|null
+	 * @return list<array{slug: string, name: string}>
 	 */
-	private function shell_type( int $post_id ): ?array {
+	private function chocolate_shell_types( int $post_id ): array {
 		$terms = get_the_terms( $post_id, ContentRegistrar::SHELL_TAXONOMY );
 
 		if ( is_array( $terms ) && $terms ) {
-			return array(
-				'slug' => $terms[0]->slug,
-				'name' => TextNormalizer::plain( $terms[0]->name ),
+			return array_map(
+				static fn ( \WP_Term $term ): array => array(
+					'slug' => $term->slug,
+					'name' => TextNormalizer::plain( $term->name ),
+				),
+				$terms
 			);
 		}
 
 		$legacy = $this->first_meta( $post_id, array( 'skald' ) );
 		if ( '' === $legacy ) {
-			return null;
+			return array();
 		}
 
 		return array(
-			'slug' => sanitize_title( $legacy ),
-			'name' => TextNormalizer::plain( $legacy ),
+			array(
+				'slug' => sanitize_title( $legacy ),
+				'name' => TextNormalizer::plain( $legacy ),
+			),
 		);
 	}
 

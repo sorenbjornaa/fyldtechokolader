@@ -18,6 +18,11 @@ final class EditorialFields {
 	public function __construct( private SearchKeywordPrompt $prompt ) {}
 
 	public function register( WP_Post $post ): void {
+		if ( ContentRegistrar::POST_TYPE === $post->post_type ) {
+			remove_meta_box( 'tagsdiv-chokolade_typer', $post->post_type, 'side' );
+			remove_meta_box( 'chokolade_typerdiv', $post->post_type, 'side' );
+		}
+
 		add_meta_box(
 			'fyldtechokolader-editorial-fields',
 			match ( $post->post_type ) {
@@ -37,6 +42,8 @@ final class EditorialFields {
 		$screen = get_current_screen();
 		if ( ContentRegistrar::POST_TYPE === $screen?->post_type ) {
 			wp_enqueue_script( 'fyldtechokolader-keyword-prompt', plugins_url( 'assets/search-keyword-prompt.js', FYLDTECHOKOLADER_CORE_FILE ), array(), FYLDTECHOKOLADER_CORE_VERSION, true );
+			$dependencies = $screen->is_block_editor() ? array( 'wp-dom-ready', 'wp-editor' ) : array( 'wp-dom-ready' );
+			wp_enqueue_script( 'fyldtechokolader-shell-editor', plugins_url( 'assets/shell-editor.js', FYLDTECHOKOLADER_CORE_FILE ), $dependencies, FYLDTECHOKOLADER_CORE_VERSION, true );
 		} elseif ( 'page' === $screen?->post_type ) {
 			wp_enqueue_media();
 			wp_enqueue_script( 'fyldtechokolader-editorial-image', plugins_url( 'assets/editorial-image.js', FYLDTECHOKOLADER_CORE_FILE ), array( 'media-editor' ), FYLDTECHOKOLADER_CORE_VERSION, true );
@@ -45,6 +52,9 @@ final class EditorialFields {
 
 	public function render( WP_Post $post ): void {
 		wp_nonce_field( $this->nonce_action( $post->ID ), self::NONCE );
+		if ( ContentRegistrar::POST_TYPE === $post->post_type ) {
+			$this->render_shell_types( $post );
+		}
 		if ( 'page' === $post->post_type && ! $this->is_front_page( $post ) ) {
 			echo '<p>' . esc_html__( 'Udfyld produktionsåret for at vise siden som en årgangsside. Lad året være tomt på almindelige sider.', 'fyldtechokolader-core' ) . '</p>';
 		}
@@ -70,6 +80,10 @@ final class EditorialFields {
 			return;
 		}
 
+		if ( ContentRegistrar::POST_TYPE === $post->post_type ) {
+			$this->save_shell_types( $post_id );
+		}
+
 		foreach ( $this->fields( $post ) as $key => $field ) {
 			if ( ! isset( $_POST['ft_editorial_fields'][ $key ] ) || ! is_string( $_POST['ft_editorial_fields'][ $key ] ) ) {
 				continue;
@@ -86,6 +100,57 @@ final class EditorialFields {
 				update_post_meta( $post_id, $key, wp_slash( $value ) );
 			}
 		}
+	}
+
+	private function render_shell_types( WP_Post $post ): void {
+		$taxonomy = get_taxonomy( ContentRegistrar::SHELL_TAXONOMY );
+		if ( ! $taxonomy || ! current_user_can( $taxonomy->cap->assign_terms ) ) {
+			return;
+		}
+
+		$terms   = get_terms(
+			array(
+				'taxonomy'   => $taxonomy->name,
+				'hide_empty' => false,
+			)
+		);
+		$current = wp_get_object_terms( $post->ID, $taxonomy->name, array( 'fields' => 'ids' ) );
+		if ( ! is_array( $terms ) || ! is_array( $current ) ) {
+			return;
+		}
+		?>
+		<fieldset data-ft-shell-types>
+			<legend><strong><?php esc_html_e( 'Skaltyper', 'fyldtechokolader-core' ); ?></strong></legend>
+			<p class="description"><?php esc_html_e( 'Vælg én eller to typer, som skal vises på sitet.', 'fyldtechokolader-core' ); ?></p>
+			<?php foreach ( $terms as $term ) : ?>
+				<label>
+					<input type="checkbox" name="ft_shell_types[]" value="<?php echo esc_attr( $term->term_id ); ?>" <?php checked( in_array( $term->term_id, $current, true ) ); ?>>
+					<?php echo esc_html( $term->name ); ?>
+				</label><br>
+			<?php endforeach; ?>
+		</fieldset>
+		<?php
+	}
+
+	private function save_shell_types( int $post_id ): void {
+		$taxonomy = get_taxonomy( ContentRegistrar::SHELL_TAXONOMY );
+		if ( ! $taxonomy || ! current_user_can( $taxonomy->cap->assign_terms ) ||
+			! isset( $_POST['ft_shell_types'] ) || ! is_array( $_POST['ft_shell_types'] ) ) {
+			return;
+		}
+
+		// The panel nonce was checked by save(). Only existing terms in this taxonomy are accepted.
+		$ids = array_values( array_unique( array_map( 'absint', array_filter( wp_unslash( $_POST['ft_shell_types'] ), 'is_scalar' ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( ! $ids || count( $ids ) > 2 ) {
+			return;
+		}
+		foreach ( $ids as $id ) {
+			if ( ! term_exists( $id, $taxonomy->name ) ) {
+				return;
+			}
+		}
+
+		wp_set_object_terms( $post_id, $ids, $taxonomy->name );
 	}
 
 	/**

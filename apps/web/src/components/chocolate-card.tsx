@@ -1,6 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import { ChocolateLink } from "@/components/chocolate-navigation";
 import { RatingDisplay } from "@/components/rating-display";
+import { getShellTypes } from "@/lib/shell-types";
 import type { ChocolateSummary } from "@/types/chocolate";
 
 type ChocolateCardProps = {
@@ -10,10 +11,11 @@ type ChocolateCardProps = {
 };
 
 export function ChocolateCard({ chocolate, priority = false, showYear = true }: ChocolateCardProps) {
-  const meta = [chocolate.shellType?.name, showYear ? chocolate.productionYear : null].filter(Boolean).join(" · ");
+  const shellLabel = getShellTypes(chocolate).map(({ name }) => name).join(" / ");
+  const meta = [shellLabel, showYear ? chocolate.productionYear : null].filter(Boolean).join(" · ");
   return (
     <article className="chocolate-card reveal-on-scroll">
-      <Link
+      <ChocolateLink
         className="chocolate-card__link"
         href={`/chokolade/${chocolate.slug}`}
         aria-label={`Se ${chocolate.title}`}
@@ -47,7 +49,7 @@ export function ChocolateCard({ chocolate, priority = false, showYear = true }: 
             compact
           />
         </div>
-      </Link>
+      </ChocolateLink>
     </article>
   );
 }

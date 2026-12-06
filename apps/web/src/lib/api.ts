@@ -77,8 +77,8 @@ export async function getYearPages(): Promise<YearPage[]> {
 }
 
 export function chocolateSummaries(chocolates: Chocolate[]): SearchableChocolate[] {
-  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating, recipeHtml, searchKeywords }) => ({
-    id, slug, title, description, productionYear, productionDate, shellType, badge, image, rating,
+  return chocolates.map(({ id, slug, title, description, productionYear, productionDate, shellType, shellTypes, badge, image, rating, recipeHtml, searchKeywords }) => ({
+    id, slug, title, description, productionYear, productionDate, shellType, shellTypes, badge, image, rating,
     searchKeywords,
     recipeText: decodeHTML(recipeHtml.replace(/<!--[\s\S]*?-->|<[^>]*>/g, " "))
       .replace(/\s+/g, " ").trim(),
@@ -101,7 +101,7 @@ export async function getFrontPage(): Promise<FrontPage | null> {
 
 export async function getChocolates(): Promise<Chocolate[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   cacheTag("chocolates");
 
   const chocolates = await fetchApi<Chocolate[]>(

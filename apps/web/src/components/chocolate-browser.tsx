@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChocolateCard } from "@/components/chocolate-card";
 import { indexChocolates, searchChocolates } from "@/lib/chocolate-search";
+import { getShellTypes } from "@/lib/shell-types";
 import type { SearchableChocolate } from "@/types/chocolate";
 
 type ChocolateBrowserProps = {
@@ -29,7 +30,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
       Array.from(
         new Set(
           chocolates
-            .filter((chocolate) => shell === "alle" || chocolate.shellType?.slug === shell)
+            .filter((chocolate) => shell === "alle" || getShellTypes(chocolate).some(({ slug }) => slug === shell))
             .map((chocolate) => chocolate.productionYear)
             .filter(Boolean),
         ),
@@ -40,9 +41,8 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
   const shells = useMemo(() => {
     const values = new Map<string, string>();
     chocolates.forEach((chocolate) => {
-      if (chocolate.shellType && (year === "alle" || String(chocolate.productionYear) === year)) {
-        values.set(chocolate.shellType.slug, chocolate.shellType.name);
-      }
+      if (year !== "alle" && String(chocolate.productionYear) !== year) return;
+      getShellTypes(chocolate).forEach(({ slug, name }) => values.set(slug, name));
     });
     return Array.from(values.entries()).sort((a, b) =>
       a[1].localeCompare(b[1], "da"),
@@ -52,7 +52,7 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
   const searchIndex = useMemo(() => indexChocolates(chocolates), [chocolates]);
   const availableChocolates = useMemo(() => searchIndex.filter(({ chocolate }) =>
     (year === "alle" || String(chocolate.productionYear) === year) &&
-    (shell === "alle" || chocolate.shellType?.slug === shell),
+    (shell === "alle" || getShellTypes(chocolate).some(({ slug }) => slug === shell)),
   ), [searchIndex, shell, year]);
   const { results: filtered, correctedQuery, isFlavourSearch } = useMemo(
     () => searchChocolates(availableChocolates, searchTerm),

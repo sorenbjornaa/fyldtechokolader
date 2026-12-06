@@ -30,6 +30,8 @@ Pluginet leverer ordene som `searchKeywords` i katalogets REST API. Next.js prio
 
 Fra version `0.1.9` leverer pluginet redigeringspanelerne **Chokolade – data**, **Forside – indhold** og **Årgangsside** med WordPress' egne felter. De bruger de eksisterende metanøgler, datoformatet `YYYYMMDD` og billed-ID'er fra mediebiblioteket. Opdateringen flytter eller fjerner ingen data. Den ændrer heller ikke, hvilke andre plugins der er aktive.
 
+Fra version `0.1.10` vælges én eller to **Skaltyper** i **Chokolade – data**. Den gamle gruppe **Chokolade typer** skjules i redigeringen, mens dens historiske typer og årstal bevares. API'et leverer begge valgte typer i `shellTypes` og bevarer `shellType` til eksisterende integrationer.
+
 ## Forside
 
 Panelet **Forside – indhold** ligger på siden valgt under **Indstillinger → Læsning**. Her kan redaktøren styre heroens overlinje, H1, beskrivelse, knaptekst og samlingsbillede samt introduktionens tekst. Samlingsbilledet vælges i mediebiblioteket, hvor alt-teksten også redigeres. Både billedet og knappen linker til `#chokolader`.
