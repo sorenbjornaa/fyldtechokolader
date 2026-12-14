@@ -1032,6 +1032,7 @@ h3 {
 }
 
 .recipe__body :is(h2, h3, h4) {
+  margin-block-end: 0.6rem;
   line-height: 1.4;
 }
 
