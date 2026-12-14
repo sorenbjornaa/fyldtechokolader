@@ -1031,8 +1031,11 @@ h3 {
   color: var(--ft-color-text-secondary);
 }
 
-.recipe__body h2,
-.recipe__body h3,
+.recipe__body :is(h2, h3, h4) {
+  line-height: 1.4;
+}
+
+.recipe__body :is(h2, h3, h4),
 .recipe__body strong {
   color: var(--ft-color-text-primary);
 }
@@ -1046,6 +1049,14 @@ h3 {
 .recipe__body ul,
 .recipe__body ol {
   padding-left: 1.4rem;
+}
+
+.recipe__body ul {
+  list-style-type: disc;
+}
+
+.recipe__body ol {
+  list-style-type: decimal;
 }
 
 .recipe__body li + li {
