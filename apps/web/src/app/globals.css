@@ -1086,6 +1086,11 @@ h3 {
   border-top: 1px solid var(--ft-color-line);
 }
 
+.site-footer__identity {
+  display: grid;
+  gap: var(--ft-spacing-4);
+}
+
 .brand--footer {
   font-size: clamp(1.6rem, 5vw, 2.7rem);
 }
@@ -1095,7 +1100,6 @@ h3 {
   place-items: center;
   width: var(--ft-touch-min);
   height: var(--ft-touch-min);
-  margin-block-start: var(--ft-spacing-2);
   margin-inline-start: calc((26px - var(--ft-touch-min)) / 2);
   color: inherit;
 }
@@ -1328,9 +1332,20 @@ h3 {
   }
 
   .site-footer {
+    display: grid;
     min-height: 260px;
-    flex-direction: row;
+    grid-template-columns: repeat(3, auto);
+    align-content: end;
     align-items: baseline;
+    row-gap: var(--ft-spacing-4);
+  }
+
+  .site-footer__identity {
+    display: contents;
+  }
+
+  .site-footer__instagram {
+    grid-column: 1 / -1;
   }
 
   .recipe {

@@ -4,8 +4,7 @@ import { CookieSettings } from "@/components/cookie-settings";
 export function SiteFooter({ measurementId }: { measurementId?: string }) {
   return (
     <footer className="site-footer page-shell">
-      <div className="brand brand--footer">
-        Fyldte chokolader
+      <div className="site-footer__identity">
         <a
           className="site-footer__instagram"
           href="https://www.instagram.com/fyldtechokolader/"
@@ -17,6 +16,7 @@ export function SiteFooter({ measurementId }: { measurementId?: string }) {
             <circle cx="17.95" cy="6.05" r="1.25" fill="currentColor" />
           </svg>
         </a>
+        <div className="brand brand--footer">Fyldte chokolader</div>
       </div>
       <p>Et privat chokoladeprojekt af Christian Munch og Søren Bjørnaa</p>
       <div className="site-footer__links">
