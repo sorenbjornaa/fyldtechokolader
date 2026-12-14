@@ -1424,3 +1424,20 @@ h3 {
     display: none;
   }
 }
+
+.year-guide {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 29rem);
+  justify-content: center;
+  gap: var(--ft-spacing-10);
+  padding-block: var(--ft-section-space);
+}
+
+.year-guide p { margin-block: var(--ft-spacing-5); }
+.year-guide div a { text-decoration: underline; text-underline-offset: 0.2em; }
+.year-guide img { width: 100%; height: auto; cursor: zoom-in; }
+
+@media (max-width: 700px) {
+  .year-guide { grid-template-columns: 1fr; gap: var(--ft-spacing-5); }
+}
