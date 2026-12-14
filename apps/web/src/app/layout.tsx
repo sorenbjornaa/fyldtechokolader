@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://use.typekit.net/ojv2mga.css"
         />
         {fieldworkPreview && (
-          <link rel="stylesheet" href="https://use.typekit.net/gid7rog.css" />
+          <link rel="stylesheet" href="https://use.typekit.net/tpd4vjc.css" />
         )}
       </head>
       <body>
