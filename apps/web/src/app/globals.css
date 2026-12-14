@@ -10,17 +10,10 @@ html {
   background: var(--ft-color-surface-page);
 }
 
-html.fieldwork-preview {
-  --ft-font-family-body: "fieldwork", "bd-supper", "Avenir Next", Avenir, sans-serif;
-}
-
-.fieldwork-preview body {
-  font-weight: 200;
-  font-synthesis-weight: none;
-}
-
 body {
   min-width: 320px;
+  font-weight: 200;
+  font-synthesis-weight: none;
   margin: 0;
   background: var(--ft-color-surface-page);
   color: var(--ft-color-text-primary);
@@ -1464,22 +1457,22 @@ h3 {
 }
 
 /* Share the first line box even when a fact wraps onto more lines. */
-.fieldwork-preview .detail__facts div {
+html .detail__facts div {
   align-items: start;
   line-height: 1lh;
 }
 
-.fieldwork-preview .recipe__body :is(h3, h4) {
+html .recipe__body :is(h3, h4) {
   font-family: var(--ft-font-family-body);
   font-weight: 600;
 }
 
-.fieldwork-preview :is(
+html :is(
   button, .button, label, .select-field > span, .filter-chip__label,
   .eyebrow, .hero__description, .detail__description, .detail__facts dt, .detail__facts dd,
   .rating-form__label, .chocolate-card__badge, .back-link, .site-header nav a,
   strong:not(.brand strong)
 ),
-.fieldwork-preview #cc-main :is(.cm__btn, .pm__btn) {
+html #cc-main :is(.cm__btn, .pm__btn) {
   font-weight: 600;
 }

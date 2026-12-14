@@ -66,7 +66,7 @@
 
   /* Typography, with Adobe Fonts family names and web fallbacks */
   --ft-font-family-display: "bely-display", "Iowan Old Style", Georgia, serif;
-  --ft-font-family-body: "bd-supper", "Avenir Next", Avenir, sans-serif;
+  --ft-font-family-body: "fieldwork", "bd-supper", "Avenir Next", Avenir, sans-serif;
   --ft-font-size-display: 40px;
   --ft-font-size-h1: 32px;
   --ft-font-size-h2: 26px;
