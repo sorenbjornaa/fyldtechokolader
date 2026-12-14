@@ -15,7 +15,7 @@ html.fieldwork-preview {
 }
 
 .fieldwork-preview body {
-  font-weight: 600;
+  font-weight: 300;
   font-synthesis-weight: none;
 }
 
@@ -1461,4 +1461,19 @@ h3 {
 
 @media (max-width: 700px) {
   .year-guide { grid-template-columns: 1fr; gap: var(--ft-spacing-5); }
+}
+
+.fieldwork-preview .recipe__body :is(h3, h4) {
+  font-family: var(--ft-font-family-body);
+  font-weight: 600;
+}
+
+.fieldwork-preview :is(
+  button, .button, label, .select-field > span, .filter-chip__label,
+  .eyebrow, .hero__description, .detail__description, .detail__facts dt,
+  .rating-form__label, .chocolate-card__badge, .back-link, .site-header nav a,
+  strong:not(.brand strong)
+),
+.fieldwork-preview #cc-main :is(.cm__btn, .pm__btn) {
+  font-weight: 600;
 }
