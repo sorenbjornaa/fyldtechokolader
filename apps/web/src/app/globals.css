@@ -1463,6 +1463,12 @@ h3 {
   .year-guide { grid-template-columns: 1fr; gap: var(--ft-spacing-5); }
 }
 
+/* Share the first line box even when a fact wraps onto more lines. */
+.fieldwork-preview .detail__facts div {
+  align-items: start;
+  line-height: 1lh;
+}
+
 .fieldwork-preview .recipe__body :is(h3, h4) {
   font-family: var(--ft-font-family-body);
   font-weight: 600;
@@ -1470,7 +1476,7 @@ h3 {
 
 .fieldwork-preview :is(
   button, .button, label, .select-field > span, .filter-chip__label,
-  .eyebrow, .hero__description, .detail__description, .detail__facts dt,
+  .eyebrow, .hero__description, .detail__description, .detail__facts dt, .detail__facts dd,
   .rating-form__label, .chocolate-card__badge, .back-link, .site-header nav a,
   strong:not(.brand strong)
 ),
