@@ -10,6 +10,15 @@ html {
   background: var(--ft-color-surface-page);
 }
 
+html.fieldwork-preview {
+  --ft-font-family-body: "fieldwork", "bd-supper", "Avenir Next", Avenir, sans-serif;
+}
+
+.fieldwork-preview body {
+  font-weight: 600;
+  font-synthesis-weight: none;
+}
+
 body {
   min-width: 320px;
   margin: 0;

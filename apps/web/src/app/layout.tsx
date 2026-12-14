@@ -14,11 +14,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const fieldworkPreview = process.env.VERCEL_ENV === "preview" &&
+    process.env.VERCEL_GIT_COMMIT_REF === "staging";
   const measurementId = process.env.GA_MEASUREMENT_ID;
   const statisticsId = !["preview", "development"].includes(process.env.VERCEL_ENV ?? "") &&
     measurementId && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : undefined;
   return (
-    <html lang="da">
+    <html lang="da" className={fieldworkPreview ? "fieldwork-preview" : undefined}>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" />
         <link rel="preconnect" href="https://p.typekit.net" />
@@ -26,6 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://use.typekit.net/ojv2mga.css"
         />
+        {fieldworkPreview && (
+          <link rel="stylesheet" href="https://use.typekit.net/gvd3yap.css" />
+        )}
       </head>
       <body>
         {children}
