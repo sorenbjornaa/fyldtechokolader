@@ -1090,6 +1090,20 @@ h3 {
   font-size: clamp(1.6rem, 5vw, 2.7rem);
 }
 
+.site-footer__instagram {
+  display: grid;
+  place-items: center;
+  width: var(--ft-touch-min);
+  height: var(--ft-touch-min);
+  margin-block-start: var(--ft-spacing-2);
+  margin-inline-start: calc((26px - var(--ft-touch-min)) / 2);
+  color: inherit;
+}
+
+.site-footer__instagram:hover {
+  color: var(--ft-color-action-primary);
+}
+
 .site-footer p {
   margin-bottom: 0;
   color: var(--ft-color-text-secondary);
