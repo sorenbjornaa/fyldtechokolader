@@ -1113,7 +1113,7 @@ h3 {
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--ft-spacing-4);
   font-size: var(--ft-font-size-meta);
 }
@@ -1330,7 +1330,7 @@ h3 {
   .site-footer {
     min-height: 260px;
     flex-direction: row;
-    align-items: flex-end;
+    align-items: baseline;
   }
 
   .recipe {
