@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 
 type SiteNavigationProps = {
-  latestYearPage?: { slug: string; year: number };
+  yearPages: { slug: string; year: number }[];
   currentYearSlug?: string;
 };
 
-export function SiteNavigation({ latestYearPage, currentYearSlug }: SiteNavigationProps) {
+export function SiteNavigation({ yearPages, currentYearSlug }: SiteNavigationProps) {
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -38,15 +38,16 @@ export function SiteNavigation({ latestYearPage, currentYearSlug }: SiteNavigati
       </button>
       <nav id={menuId} className="site-navigation__links" data-open={open} aria-label="Primær navigation">
         <Link href="/#chokolader" onClick={() => setOpen(false)}>Alle chokolader</Link>
-        {latestYearPage && (
+        {yearPages.map(({ slug, year }) => (
           <Link
-            href={`/${latestYearPage.slug}`}
-            aria-current={currentYearSlug === latestYearPage.slug ? "page" : undefined}
+            key={slug}
+            href={`/${slug}`}
+            aria-current={currentYearSlug === slug ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            {latestYearPage.year}
+            {year}
           </Link>
-        )}
+        ))}
       </nav>
     </div>
   );

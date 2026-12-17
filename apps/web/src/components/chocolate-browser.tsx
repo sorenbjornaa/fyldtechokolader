@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { shellPages, type ShellPage } from "@/lib/shell-pages";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChocolateCard } from "@/components/chocolate-card";
@@ -10,12 +12,13 @@ import type { SearchableChocolate } from "@/types/chocolate";
 type ChocolateBrowserProps = {
   chocolates: SearchableChocolate[];
   fixedYear?: number;
+  fixedShell?: ShellPage;
 };
 
 const filterList = new Intl.ListFormat("da", { type: "conjunction" });
 type FilterId = "search" | "year" | "shell";
 
-export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProps) {
+export function ChocolateBrowser({ chocolates, fixedYear, fixedShell }: ChocolateBrowserProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const yearRef = useRef<HTMLSelectElement>(null);
@@ -174,16 +177,23 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
       aria-label={fixedYear ? `Chokolader fra ${fixedYear}` : undefined}
     >
       {!fixedYear && (
-        <div className="catalogue__heading page-shell">
-          <div>
-            <p className="eyebrow">Samlingen</p>
-            <h2 id="catalogue-title">Find en chokolade</h2>
+        <>
+          <div className="catalogue__heading page-shell">
+            <div>
+              <p className="eyebrow">Samlingen</p>
+              {fixedShell ? <h1 id="catalogue-title">{fixedShell.name} med fyld</h1> : <h2 id="catalogue-title">Find en chokolade</h2>}
+            </div>
+            <p className="catalogue__intro">{fixedShell?.description ?? "Prøv fx “friskt og syrligt”, eller vælg årgang og chokoladetype."}</p>
           </div>
-          <p className="catalogue__intro">Prøv fx “friskt og syrligt”, eller vælg årgang og chokoladetype.</p>
-        </div>
+          <nav className="shell-links page-shell" aria-label="Chokoladetyper">
+            {shellPages.map(({ path, slug, name }) => (
+              <Link key={slug} href={path} aria-current={fixedShell?.slug === slug ? "page" : undefined}>{name}</Link>
+            ))}
+          </nav>
+        </>
       )}
 
-      <div className={`filters page-shell${fixedYear ? " filters--fixed-year" : ""}`} aria-label="Filtrer chokolader">
+      <div className={`filters page-shell${fixedYear || fixedShell ? " filters--fixed-year" : ""}`} aria-label="Filtrer chokolader">
         <div className="search-field">
           <label className="sr-only" htmlFor="chocolate-search">Søg i chokolader</label>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -215,24 +225,26 @@ export function ChocolateBrowser({ chocolates, fixedYear }: ChocolateBrowserProp
           )}
         </div>
 
-        <label className="select-field">
-          <span id="chocolate-shell-label">Chokolade</span>
-          <select
-            ref={shellRef}
-            id="chocolate-shell"
-            name="shell"
-            aria-labelledby="chocolate-shell-label"
-            value={shell}
-            onChange={(event) => setShell(event.target.value)}
-          >
-            <option value="alle">Alle typer</option>
-            {shells.map(([slug, name]) => (
-              <option value={slug} key={slug}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {!fixedShell && (
+          <label className="select-field">
+            <span id="chocolate-shell-label">Chokolade</span>
+            <select
+              ref={shellRef}
+              id="chocolate-shell"
+              name="shell"
+              aria-labelledby="chocolate-shell-label"
+              value={shell}
+              onChange={(event) => setShell(event.target.value)}
+            >
+              <option value="alle">Alle typer</option>
+              {shells.map(([slug, name]) => (
+                <option value={slug} key={slug}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
         {!fixedYear && (
           <label className="select-field">

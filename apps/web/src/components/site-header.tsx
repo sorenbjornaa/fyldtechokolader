@@ -8,7 +8,7 @@ type SiteHeaderProps = {
 };
 
 export async function SiteHeader({ overlay = false, currentYearSlug }: SiteHeaderProps) {
-  const [latestYearPage] = await getYearPages();
+  const yearPages = await getYearPages();
   return (
     <header className={`site-header ${overlay ? "site-header--overlay" : ""}`}>
       <div className="site-header__inner page-shell">
@@ -16,7 +16,7 @@ export async function SiteHeader({ overlay = false, currentYearSlug }: SiteHeade
           Fyldte chokolader
         </Link>
         <SiteNavigation
-          latestYearPage={latestYearPage && { slug: latestYearPage.slug, year: latestYearPage.year }}
+          yearPages={yearPages.map(({ slug, year }) => ({ slug, year }))}
           currentYearSlug={currentYearSlug}
         />
       </div>

@@ -65,6 +65,7 @@ h3 {
   letter-spacing: -0.025em;
 }
 
+.catalogue__heading h1,
 h2 {
   font-size: clamp(2.5rem, 7vw, 5.75rem);
   line-height: 0.98;
@@ -625,6 +626,27 @@ h3 {
   margin-bottom: 34px;
 }
 
+.shell-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ft-spacing-4);
+  margin-bottom: var(--ft-spacing-4);
+}
+
+.shell-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.shell-links a[aria-current] {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+
+.catalogue__heading h1,
 .catalogue__heading h2,
 .related__heading h2,
 .recipe__heading h2 {
@@ -1504,4 +1526,12 @@ html :is(
 ),
 html #cc-main :is(.cm__btn, .pm__btn) {
   font-weight: 600;
+}
+
+@media (max-width: 430px) {
+  .shell-links {
+    justify-content: space-between;
+    gap: 0 0.5rem;
+    font-size: clamp(0.75rem, 3.6vw, 0.95rem);
+  }
 }

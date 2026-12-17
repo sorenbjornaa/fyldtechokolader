@@ -28,8 +28,8 @@ export function pageMetadata(
   return {
     title: seo?.source === "yoast" ? { absolute: title } : title,
     description,
-    alternates: { canonical },
+    alternates: { canonical: canonical.href },
     robots: { index: process.env.VERCEL_ENV !== "preview" && !seo?.noindex, follow: !seo?.nofollow },
-    openGraph: { type, title, description, url: canonical, ...(image ? { images: [image] } : {}) },
+    openGraph: { type, title, description, url: canonical.href, ...(image ? { images: [image] } : {}) },
   };
 }

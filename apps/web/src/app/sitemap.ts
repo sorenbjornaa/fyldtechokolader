@@ -1,3 +1,4 @@
+import { shellPages } from "@/lib/shell-pages";
 import type { MetadataRoute } from "next";
 import { getChocolates, getFrontPage, getPrivacyPage, getYearPages } from "@/lib/api";
 
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     }] : []),
     ...(privacyPage && !privacyPage.seo.noindex ? [{ url: `${baseUrl}/privatlivspolitik` }] : []),
+    ...shellPages.map(({ path }) => ({ url: baseUrl + path })),
     ...yearPages.filter((page) => !page.seo.noindex).map((page) => ({ url: `${baseUrl}/${page.slug}` })),
     ...chocolates.filter((chocolate) => !chocolate.seo.noindex).map((chocolate) => ({
       url: `${baseUrl}/chokolade/${chocolate.slug}`,
