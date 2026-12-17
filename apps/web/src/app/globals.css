@@ -293,7 +293,7 @@ h3 {
 .hero--year h1 {
   max-width: none;
   font-size: clamp(
-    var(--ft-font-size-display),
+    min(10vw, var(--ft-font-size-display)),
     8.9vw,
     calc(var(--ft-font-size-display) * 2)
   );
